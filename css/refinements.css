@@ -850,3 +850,29 @@
         font-size: 14px
     }
 }
+
+/* Welcome entry: keep the pond visible, reveal controls only after entry. */
+#pond.welcome-pending #soundToggle,
+#pond.welcome-pending #exitButton,
+#pond.welcome-pending #leaveButton {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#welcome { background: transparent; }
+#welcome .title-bar .close {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 32px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+#welcome .welcome-card {
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+}
+#welcome .title-bar .close:focus-visible {
+    outline: 2px solid #fff4e3;
+    outline-offset: 2px;
+}
