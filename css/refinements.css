@@ -876,3 +876,16 @@
     outline: 2px solid #fff4e3;
     outline-offset: 2px;
 }
+
+/* A lightweight post-save confirmation; no new animated effects. */
+#wishSuccess .surprise-card { width: min(440px, calc(100vw - 36px)); max-height: calc(100dvh - 36px); overflow-y: auto; background: #12364b; backdrop-filter: none; }
+#wishSuccess .title-bar .close { min-width: 44px; min-height: 44px; font-size: 30px; display: grid; place-items: center; flex-shrink: 0; }
+#wishSuccess .surprise-copy { padding: 18px 28px 24px; text-align: center; color: #f4eedf; font: 600 19px/1.45 'Cormorant Garamond', Georgia, serif; }
+#wishSuccess .surprise-cat { display: block; width: 140px; height: 100px; margin: 0 auto 8px; }
+#wishSuccess h2 { font-size: 30px; line-height: 1.15; margin: 8px 0 12px; }
+#wishSuccess p { margin: 0 0 20px; }
+#collectSurprise, #dismissSurprise { font: inherit; cursor: pointer; min-height: 44px; }
+#collectSurprise { display: block; width: 100%; padding: 10px 14px; color: #284d43; background: #aec8b4; border: 1px solid #aec8b4; border-radius: 3px; }
+#dismissSurprise { display: inline-block; background: transparent; color: #d3dfd3; border: 0; text-decoration: underline; padding: 8px 14px; margin-top: 6px; }
+#wishSuccess button:focus-visible { outline: 2px solid #fff4e3; outline-offset: 3px; }
+@media (max-height: 500px) { #wishSuccess .surprise-copy { padding: 8px 20px 12px; } #wishSuccess .surprise-cat { height: 60px; } #wishSuccess h2 { font-size: 24px; } #wishSuccess p { margin-bottom: 10px; } }

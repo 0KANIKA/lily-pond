@@ -74,6 +74,41 @@
                 <div id="messageContent"></div>
             </article>
         </div>
+        <div id="wishSuccess" class="overlay" role="dialog" aria-modal="true" aria-labelledby="wishSuccessTitle">
+            <div class="glass-card surprise-card">
+                <div class="title-bar"><span>A little note from Subramani</span><button id="surpriseClose" class="close" type="button" aria-label="Close surprise reminder">×</button></div>
+                <div class="surprise-copy">
+                    <svg class="surprise-cat" viewBox="0 0 250 145" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <ellipse cx="125" cy="127" rx="49" ry="6" fill="#8ba69a" opacity=".16" />
+                            <g transform="translate(125 77) scale(1.55)" fill="#11172f">
+                                <path d="M0 12C-29 15-28-8-18-19" stroke="#11172f" stroke-width="7"
+                                    stroke-linecap="round" fill="none" />
+                                <ellipse cy="1" rx="15" ry="20" />
+                                <ellipse cx="-9" cy="19" rx="6" ry="8" />
+                                <ellipse cx="9" cy="19" rx="6" ry="8" />
+                                <ellipse cy="-17" rx="17" ry="14" />
+                                <path d="M-5-25L-14-38L-17-16Z M5-25L14-38L17-16Z" />
+                                <ellipse cx="-7" cy="-17" rx="3.5" ry="4.3" fill="#e6d9ad" />
+                                <ellipse cx="7" cy="-17" rx="3.5" ry="4.3" fill="#e6d9ad" />
+                                <circle cx="-7" cy="-17" r="1.4" />
+                                <circle cx="7" cy="-17" r="1.4" />
+                                <ellipse cy="-10" rx="2" ry="1.5" fill="#ca96a0" />
+                                <rect x="-14" y="1" width="28" height="19" rx="1" fill="#f8e8c8" stroke="#b5a17a"
+                                    stroke-width=".7" />
+                                <path d="M-13 2L0 12L13 2 M-13 19L-5 9 M13 19L5 9" fill="none" stroke="#b5a17a"
+                                    stroke-width=".8" />
+                                <ellipse cx="-13" cy="11" rx="4" ry="6" />
+                                <ellipse cx="13" cy="11" rx="4" ry="6" />
+                            </g>
+                        </svg>
+                    <h2 id="wishSuccessTitle">Your lily is in the pond!</h2>
+                    <p>Before you go, Subramani has a little something for you.</p>
+                    <button id="collectSurprise" type="button">Collect your surprise →</button>
+                    <button id="dismissSurprise" type="button">Return to pond</button>
+                </div>
+            </div>
+        </div>
         <div id="farewell" class="overlay" role="dialog" aria-modal="true" aria-label="Farewell">
             <div class="farewell-stage">
                 <div class="farewell-title">Subramani has something for you.</div>
