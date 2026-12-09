@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0a2742">
+    <title>Kanika's Little Lily Pond</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/refinements.css">
+</head>
+
+<body>
+    <main id="pond" aria-label="Kanika's Little Lily Pond">
+        <canvas id="water" aria-label="Animated painterly pond water"></canvas>
+        <div id="ripples" aria-hidden="true"></div>
+        <div id="pads" aria-label="Floating lily pads"></div>
+        <div id="lilies" aria-label="Water lilies"></div>
+        <button id="soundToggle" class="control top-left pond-sound-control" type="button" aria-pressed="false">♪ Sound
+            on</button><button id="exitButton" class="control top-right pond-exit-control" type="button">Exit ↗</button>
+        <button id="leaveButton" class="leave-button" type="button">Leave a lily for Kanika<span class="botanical"
+                aria-hidden="true"><i class="vine v1"></i><i class="vine v2"></i><i class="leaf l1"></i><i
+                    class="leaf l2"></i><i class="bud b1"></i><i class="bud b2"></i></span></button>
+        <div id="cat" class="cat face-right" role="button" tabindex="0" aria-label="Subramani, the pond cat"><span
+                class="cat-label">Subramani</span><span class="cat-shadow"></span><span class="tail"></span><span
+                class="body"><i class="leg leg1"></i><i class="leg leg2"></i><i class="leg leg3"></i><i
+                    class="leg leg4"></i></span><span class="head"><i class="ear ear1"></i><i class="ear ear2"></i><i
+                    class="eye eye1"></i><i class="eye eye2"></i><i class="pupil pupil1"></i><i
+                    class="pupil pupil2"></i><i class="nose"></i><i class="whiskers"></i></span><span
+                class="collar"><b></b></span></div>
+        <div id="welcome" class="overlay active" role="dialog" aria-modal="true" aria-label="Welcome">
+            <div class="welcome-card glass-card">
+                <div class="title-bar"><span>A little note from me</span><button class="close" data-close="welcome"
+                        aria-label="Close welcome">×</button></div>
+                <div class="welcome-copy">
+                    <h1>Hi!</h1>
+                    <p>Just a little space I created to collect messages from people before the year ends. Feel free to
+                        leave something behind. Also, don't bully Subramani too much.</p>
+                    <p class="signature">— Kanika</p>
+                </div>
+            </div>
+        </div>
+        <div id="postcard" class="overlay" role="dialog" aria-modal="true" aria-labelledby="postcardTitle">
+            <form id="wishForm" class="note compose"><button class="close" type="button" data-close="postcard"
+                    aria-label="Close postcard">×</button>
+                <div class="corner-slot compose-tl" data-corner="compose-tl" aria-hidden="true"></div>
+                <div class="postgrid">
+                    <div class="leftcol">
+                        <h2 id="postcardTitle">Leave a lily</h2><textarea id="message" rows="4" maxlength="600"
+                            placeholder="Write something…"></textarea><input id="sender" maxlength="60"
+                            placeholder="Your name (optional)"><input id="url" type="url"
+                            placeholder="Dedication link (optional)">
+                        <div class="helper">Spotify, YouTube or any website</div>
+                    </div>
+                    <div class="rightcol"><canvas id="previewLily" class="liveflower" width="290" height="290"
+                            aria-label="Selected lily preview"></canvas>
+                        <div class="palette swatches" aria-label="Flower colour"><button type="button"
+                                class="swatch selected" data-color="pink" aria-label="Blush pink"></button><button
+                                type="button" class="swatch" data-color="periwinkle"
+                                aria-label="Periwinkle"></button><button type="button" class="swatch" data-color="mint"
+                                aria-label="Mint blue"></button><button type="button" class="swatch"
+                                data-color="lavender" aria-label="Lavender"></button><button type="button"
+                                class="swatch" data-color="rose" aria-label="Rose"></button></div><label><input
+                                id="private" type="checkbox" checked> Only Kanika can read this</label><button
+                            class="submit bloom-button" type="submit">Let it bloom</button>
+                    </div>
+                </div>
+                <div class="corner-slot compose-br" data-corner="compose-br" aria-hidden="true"></div>
+            </form>
+        </div>
+        <div id="messageModal" class="overlay" role="dialog" aria-modal="true">
+            <article class="note lp-reading"><button class="reading-close" type="button" data-close="messageModal"
+                    aria-label="Close message">×</button>
+                <div id="messageContent"></div>
+            </article>
+        </div>
+        <div id="farewell" class="overlay" role="dialog" aria-modal="true" aria-label="Farewell">
+            <div class="farewell-stage">
+                <div class="farewell-title">Subramani has something for you.</div>
+                <div id="farewellCat" class="farewell-cat"></div><button id="gift" class="gift" type="button"
+                    aria-label="Open mystery gift" hidden><span class="gift-lid"></span><i class="ribbon"></i><b
+                        class="bow"></b></button>
+                <div id="fortuneWrap" class="fortune-wrap" hidden>
+                    <article id="fortuneCard" class="fortune-card lp-fortune">
+                        <h2 class="fortune-title">A LITTLE SOMETHING FOR 2027</h2><svg id="fortuneCatArt"
+                            class="fortune-cat-art" viewBox="0 0 250 145" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <ellipse cx="125" cy="127" rx="49" ry="6" fill="#8ba69a" opacity=".16" />
+                            <g transform="translate(125 77) scale(1.55)" fill="#11172f">
+                                <path d="M0 12C-29 15-28-8-18-19" stroke="#11172f" stroke-width="7"
+                                    stroke-linecap="round" fill="none" />
+                                <ellipse cy="1" rx="15" ry="20" />
+                                <ellipse cx="-9" cy="19" rx="6" ry="8" />
+                                <ellipse cx="9" cy="19" rx="6" ry="8" />
+                                <ellipse cy="-17" rx="17" ry="14" />
+                                <path d="M-5-25L-14-38L-17-16Z M5-25L14-38L17-16Z" />
+                                <ellipse cx="-7" cy="-17" rx="3.5" ry="4.3" fill="#e6d9ad" />
+                                <ellipse cx="7" cy="-17" rx="3.5" ry="4.3" fill="#e6d9ad" />
+                                <circle cx="-7" cy="-17" r="1.4" />
+                                <circle cx="7" cy="-17" r="1.4" />
+                                <ellipse cy="-10" rx="2" ry="1.5" fill="#ca96a0" />
+                                <rect x="-14" y="1" width="28" height="19" rx="1" fill="#f8e8c8" stroke="#b5a17a"
+                                    stroke-width=".7" />
+                                <path d="M-13 2L0 12L13 2 M-13 19L-5 9 M13 19L5 9" fill="none" stroke="#b5a17a"
+                                    stroke-width=".8" />
+                                <ellipse cx="-13" cy="11" rx="4" ry="6" />
+                                <ellipse cx="13" cy="11" rx="4" ry="6" />
+                            </g>
+                        </svg>
+                        <div class="fortune-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+                        <p id="fortuneText" class="fortune-message"></p>
+                        <div class="signature fortune-signature">With love, Subramani</div>
+                    </article>
+                    <div class="fortune-actions"><button id="downloadFortune" type="button">Download
+                            card</button><button id="returnPond" type="button">Return to pond</button><button
+                            id="goodbye" type="button">Goodbye</button></div>
+                </div>
+            </div>
+        </div>
+        <div id="goodbyeScreen" class="goodbye-screen" hidden>
+            <div class="goodbye-content">
+                <p><strong>See you around.</strong><br><span>Subramani will be here.</span></p><button id="comeBack"
+                    type="button">Return to pond</button>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

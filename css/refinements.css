@@ -1,0 +1,852 @@
+.leave-button {
+    bottom: 55px;
+    font-size: 20px;
+    padding: 17px 34px
+}
+
+.farewell-stage {
+    min-width: 360px;
+    min-height: 390px
+}
+
+.gift {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    margin: 0;
+    transform: translate(-50%, -50%) scale(.72);
+    z-index: 2
+}
+
+.gift.open {
+    transform: translate(-50%, -50%) scale(.62)
+}
+
+.fortune-card {
+    overflow: hidden;
+    width: min(420px, calc(100vw - 30px));
+    padding: 22px 30px 30px;
+    background: #eee3cc;
+    border-color: #9a8b6f;
+    box-shadow: inset 0 0 0 5px #e5d5b8, 0 22px 90px #0008
+}
+
+.fortune-card:before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #91a18488;
+    pointer-events: none
+}
+
+.fortune-card:after {
+    content: '✦';
+    position: absolute;
+    right: 22px;
+    bottom: 17px;
+    color: #bd8294;
+    font-size: 18px
+}
+
+.fortune-card h2 {
+    position: relative;
+    z-index: 2;
+    font-size: 32px;
+    margin: 0 0 18px;
+    text-align: left;
+    color: #304b40
+}
+
+.fortune-card p {
+    position: relative;
+    z-index: 2;
+    font-size: 21px;
+    line-height: 1.7;
+    margin: 0 12px 22px;
+    color: #304b40;
+    text-align: left;
+    text-align-last: left
+}
+
+.fortune-card p.long {
+    text-align: justify;
+    text-align-last: left
+}
+
+.fortune-card .signature {
+    position: relative;
+    z-index: 2;
+    color: #304b40;
+    text-align: right
+}
+
+.fortune-actions {
+    margin-top: 18px
+}
+
+.fortune-actions button {
+    background: transparent;
+    color: #dce7dc;
+    border: 1px solid #b6c7bb;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-family: 'Cormorant Garamond', serif
+}
+
+.fortune-actions button:hover {
+    background: #6d8a78aa
+}
+
+@media(max-width:650px) {
+    .leave-button {
+        bottom: 30px;
+        padding: 15px 22px;
+        font-size: 18px
+    }
+
+    .message-card {
+        padding: 46px 34px 38px;
+        min-height: 220px
+    }
+
+    .message-card p {
+        font-size: 19px
+    }
+
+    .farewell-stage {
+        min-width: 0;
+        width: 100%
+    }
+
+    .fortune-card {
+        padding: 18px 24px 26px
+    }
+
+    .fortune-card h2 {
+        font-size: 28px
+    }
+
+    .fortune-card p {
+        font-size: 19px
+    }
+}
+
+/* Supplied pond-final-cards reference: isolated contribution and reading cards. */
+#postcard {
+    padding: 20px;
+    overflow: auto
+}
+
+#postcard .compose {
+    width: min(920px, 100%);
+    box-sizing: border-box;
+    position: relative;
+    background: #f8f2e5;
+    color: #304b40;
+    padding: 62px 46px;
+    border: 1px solid #c6c2a9;
+    border-radius: 5px;
+    box-shadow: 0 20px 70px #0006;
+    overflow: hidden;
+    isolation: isolate
+}
+
+#postcard .compose:before,
+#messageModal .read-note:before {
+    content: '';
+    position: absolute;
+    inset: 11px;
+    border: 1px solid #b6bba288;
+    pointer-events: none;
+    z-index: 0
+}
+
+#postcard .compose .postgrid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+    z-index: 1
+}
+
+#postcard .leftcol {
+    min-width: 0
+}
+
+.compose h2 {
+    font: 400 30px/1.1 Georgia, serif;
+    margin: 0 0 18px;
+    color: #304b40
+}
+
+.compose textarea,
+.compose input:not([type=checkbox]) {
+    box-sizing: border-box;
+    width: 100%;
+    background: #fffdf4aa;
+    border: 1px solid #b2b29b;
+    border-radius: 3px;
+    font: 16px Georgia, serif;
+    padding: 12px;
+    margin: 6px 0 12px
+}
+
+.compose textarea {
+    height: 126px;
+    resize: vertical
+}
+
+.compose .helper {
+    font: 13px Arial, sans-serif;
+    color: #547060
+}
+
+.compose .rightcol {
+    border-left: 1px solid #b4bca466;
+    padding-left: 25px;
+    display: flex;
+    align-items: center;
+    flex-direction: column
+}
+
+.compose .liveflower {
+    width: 145px;
+    height: 145px;
+    display: block
+}
+
+.compose .palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0
+}
+
+.compose .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    padding: 0
+}
+
+.compose .swatch.selected {
+    outline: 2px solid #345448;
+    outline-offset: 2px
+}
+
+.compose .rightcol label {
+    color: #284839;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    font: 14px Arial, sans-serif
+}
+
+.compose .rightcol input[type=checkbox] {
+    margin: 0;
+    width: auto;
+    accent-color: #476b57
+}
+
+.compose .submit {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    background: #456650;
+    border: 1px solid #345443;
+    color: #fff7e7;
+    font: 17px Georgia, serif
+}
+
+.corner-slot {
+    position: absolute;
+    width: 106px;
+    height: 71px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: .91
+}
+
+.compose-tl {
+    top: 3px;
+    left: 3px
+}
+
+.compose-br {
+    bottom: 3px;
+    right: 3px;
+    transform: rotate(180deg)
+}
+
+.compose .close,
+.read-note .close {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    border: 0;
+    background: none;
+    color: #345448;
+    font: 25px Georgia, serif;
+    padding: 2px 8px;
+    z-index: 3
+}
+
+#messageModal .read-note {
+    box-sizing: border-box;
+    position: relative;
+    width: min(760px, calc(100vw - 26px));
+    background: #f6f2e8;
+    color: #304b40;
+    padding: 82px 48px 65px;
+    border: 1px solid #c6c2a9;
+    border-radius: 5px;
+    box-shadow: 0 20px 70px #0006;
+    overflow: hidden;
+    isolation: isolate
+}
+
+.read-note .close {
+    background: none;
+    border: 0;
+    right: 16px;
+    top: 12px;
+    font: 24px Georgia;
+    color: #345448;
+    z-index: 3
+}
+
+.read-note #messageContent {
+    position: relative;
+    z-index: 1
+}
+
+.read-note h2 {
+    font: 400 29px Georgia, serif;
+    margin: 0 0 17px;
+    color: #304b40;
+    text-align: left
+}
+
+.read-note p {
+    margin: 0 0 18px;
+    font: 400 18px/1.8 Georgia, serif;
+    text-align: justify;
+    text-align-last: left;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap
+}
+
+.read-note .dedication {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 13px 10px 10px;
+    margin: 23px 0 0;
+    background: #e7e9df;
+    border: 1px solid #c1c9b8;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #2c5147;
+    transition: background .2s, border-color .2s
+}
+
+.read-note .dedication[hidden] {
+    display: none
+}
+
+.read-note .dedication:hover,
+.read-note .dedication:focus-visible {
+    background: #dce5d9;
+    border-color: #819b89
+}
+
+.dedication-icon {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: #35584e;
+    color: #fff8eb;
+    border-radius: 4px
+}
+
+.dedication-icon svg {
+    width: 19px;
+    height: 19px
+}
+
+.dedication-text {
+    min-width: 0;
+    display: grid;
+    gap: 3px
+}
+
+.dedication-text strong {
+    font: 16px Georgia, serif;
+    font-weight: normal
+}
+
+.dedication-text small {
+    font: 11px Arial, sans-serif;
+    color: #53665d;
+    overflow-wrap: anywhere
+}
+
+.dedication-arrow {
+    margin-left: 12px;
+    font-size: 17px
+}
+
+.corner-art {
+    position: absolute;
+    width: 92px;
+    height: 62px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .91
+}
+
+.read-note .corner-art.tl {
+    top: 7px;
+    left: 7px
+}
+
+.read-note .corner-art.br {
+    bottom: 7px;
+    right: 7px;
+    transform: rotate(180deg)
+}
+
+@media(max-width:620px) {
+    #postcard .compose {
+        padding: 52px 25px
+    }
+
+    .compose .postgrid {
+        grid-template-columns: 1fr;
+        gap: 12px
+    }
+
+    .compose .rightcol {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid #b4bca466;
+        padding-top: 12px
+    }
+
+    .compose .liveflower {
+        width: 100px;
+        height: 100px
+    }
+
+    .compose .close,
+    .read-note .close {
+        right: 10px;
+        top: 10px
+    }
+
+    .read-note {
+        padding: 70px 25px 52px !important
+    }
+
+    .read-note p {
+        font-size: 16px
+    }
+
+    .read-note h2 {
+        font-size: 25px
+    }
+
+    .corner-art,
+    .corner-slot {
+        width: 78px;
+        height: 52px
+    }
+
+    .read-note .corner-art.tl {
+        top: 7px;
+        left: 7px
+    }
+
+    .read-note .corner-art.br {
+        bottom: 7px;
+        right: 7px
+    }
+}
+
+/* Minimal transparent goodbye overlay; the existing canvas cat remains the only cat. */
+#goodbyeScreen.goodbye-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: #06152588;
+    backdrop-filter: none;
+    text-align: center;
+    color: #fff1df;
+    overflow: hidden
+}
+
+#goodbyeScreen.goodbye-screen[hidden] {
+    display: none
+}
+
+#goodbyeScreen .goodbye-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    transform: translateY(105px);
+    animation: goodbyeFade .75s ease both
+}
+
+#goodbyeScreen p {
+    margin: 0;
+    font: 400 32px/1.45 'Cormorant Garamond', Georgia, serif;
+    color: #fff1df;
+    text-shadow: 0 2px 16px #00111dcc
+}
+
+#goodbyeScreen p strong {
+    font-weight: 500
+}
+
+#goodbyeScreen p span {
+    font-size: 19px
+}
+
+#goodbyeScreen button {
+    border: 1px solid #d6e0d099;
+    background: transparent;
+    color: #fff1df;
+    padding: 10px 18px;
+    font: 400 17px 'Cormorant Garamond', Georgia, serif;
+    transition: background .25s, border-color .25s
+}
+
+#goodbyeScreen button:hover,
+#goodbyeScreen button:focus-visible {
+    background: #dce9df1c;
+    border-color: #f4f1dfcc;
+    outline: none
+}
+
+@keyframes goodbyeFade {
+    from {
+        opacity: 0;
+        transform: translateY(115px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(105px)
+    }
+}
+
+@media(max-width:620px) {
+    #goodbyeScreen .goodbye-content {
+        transform: translateY(90px)
+    }
+
+    #goodbyeScreen p {
+        font-size: 28px
+    }
+
+    #goodbyeScreen p span {
+        font-size: 17px
+    }
+}
+
+/* Final isolated reading-card layout: decorations live in their own rows. */
+.lp-reading {
+    position: relative;
+    box-sizing: border-box;
+    width: min(760px, calc(100vw - 32px));
+    max-height: 85dvh;
+    overflow-y: auto;
+    background: #f6f1e5;
+    color: #304b40;
+    border: 1px solid #b9c4ad;
+    border-radius: 6px;
+    padding: 14px 24px;
+    isolation: isolate
+}
+
+.lp-reading .reading-decoration-top,
+.lp-reading .reading-decoration-bottom {
+    position: relative;
+    display: flex;
+    height: 40px;
+    flex-shrink: 0;
+    pointer-events: none
+}
+
+.lp-reading .reading-decoration-top {
+    justify-content: flex-start
+}
+
+.lp-reading .reading-decoration-bottom {
+    justify-content: flex-end
+}
+
+.lp-reading .reading-decoration-top svg,
+.lp-reading .reading-decoration-bottom svg {
+    position: static;
+    width: 86px;
+    height: 40px;
+    transform: none
+}
+
+.lp-reading .reading-content {
+    position: relative;
+    min-width: 0;
+    padding: 10px 12px 14px;
+    z-index: 1
+}
+
+.lp-reading .reading-name {
+    margin: 0 0 18px;
+    font: 400 27px/1.35 Georgia, serif;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: normal
+}
+
+.lp-reading .reading-message {
+    margin: 0;
+    font: 400 17px/1.8 Georgia, serif;
+    text-align: justify;
+    text-align-last: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.lp-reading .reading-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    z-index: 5;
+    background: transparent;
+    color: #304b40;
+    border: none;
+    font: 400 24px/1 Georgia, serif;
+    cursor: pointer
+}
+
+.lp-reading .reading-link {
+    max-width: 100%;
+    margin-top: 20px;
+    overflow-wrap: anywhere
+}
+
+.lp-reading .corner-art {
+    position: static;
+    width: 86px;
+    height: 40px;
+    opacity: .91;
+    transform: none
+}
+
+.lp-reading .dedication {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    box-sizing: border-box;
+    padding: 10px 13px 10px 10px;
+    background: #e7e9df;
+    border: 1px solid #c1c9b8;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #2c5147
+}
+
+.lp-reading .dedication[hidden] {
+    display: none
+}
+
+.pond-sound-control,
+.pond-exit-control {
+    box-sizing: border-box;
+    min-height: 56px;
+    padding: 15px 24px;
+    font: 400 20px/1.2 Georgia, serif;
+    background: rgba(16, 42, 61, .88);
+    color: #fff4e3;
+    border: 1px solid rgba(187, 207, 202, .65);
+    border-radius: 5px;
+    cursor: pointer;
+    transform: none
+}
+
+.pond-sound-control {
+    min-width: 160px
+}
+
+.pond-exit-control {
+    min-width: 120px
+}
+
+@media(max-width:600px) {
+
+    .pond-sound-control,
+    .pond-exit-control {
+        min-height: 48px;
+        padding: 12px 16px;
+        font-size: 16px
+    }
+
+    .pond-sound-control {
+        min-width: 120px
+    }
+
+    .pond-exit-control {
+        min-width: 88px
+    }
+
+    .lp-reading {
+        padding: 10px 16px
+    }
+
+    .lp-reading .reading-close {
+        top: 10px;
+        right: 10px
+    }
+
+    .lp-reading .reading-content {
+        padding: 10px 8px 14px
+    }
+}
+
+/* Fortune card uses the supplied transparent cat-with-letter SVG only. */
+.fortune-card.lp-fortune {
+    position: relative;
+    box-sizing: border-box;
+    width: min(410px, calc(100vw - 36px));
+    max-height: 82dvh;
+    overflow-y: auto;
+    background: #F4EEDF;
+    color: #344F3D;
+    padding: 34px 36px 28px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(8, 24, 38, .2)
+}
+
+.fortune-card.lp-fortune:before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #AEBCA6;
+    border-radius: 4px;
+    pointer-events: none
+}
+
+.fortune-card.lp-fortune:after {
+    content: none
+}
+
+.fortune-card.lp-fortune .fortune-title {
+    margin: 0 0 12px;
+    color: #6E826A;
+    font: 500 11.5px/1.3 'DM Sans', sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-align: center
+}
+
+.fortune-card.lp-fortune .fortune-cat-art {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+    background: transparent;
+    border: none
+}
+
+.fortune-card.lp-fortune .fortune-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 128px;
+    margin: 0 auto 18px;
+    pointer-events: none
+}
+
+.fortune-card.lp-fortune .fortune-divider span {
+    flex: 1;
+    height: 1px;
+    background: #B2BFA9
+}
+
+.fortune-card.lp-fortune .fortune-divider i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: #8FA288;
+    transform: rotate(45deg);
+    flex: none
+}
+
+.fortune-card.lp-fortune .fortune-message,
+.fortune-card.lp-fortune .fortune-message.long {
+    margin: 0 8px 22px;
+    color: #344F3D;
+    font: 400 20px/1.5 Georgia, 'Cormorant Garamond', serif;
+    text-align: center;
+    text-align-last: center;
+    overflow-wrap: break-word
+}
+
+.fortune-card.lp-fortune .fortune-signature {
+    margin: 0;
+    color: #52694F;
+    font: italic 400 14px/1.3 Georgia, 'Cormorant Garamond', serif;
+    text-align: right;
+    white-space: nowrap
+}
+
+.lp-fortune+.fortune-actions {
+    margin-top: 18px
+}
+
+@media(max-width:650px) {
+    .fortune-card.lp-fortune {
+        padding: 30px 26px 24px
+    }
+
+    .fortune-card.lp-fortune .fortune-title {
+        font-size: 11px;
+        margin-bottom: 10px
+    }
+
+    .fortune-card.lp-fortune .fortune-cat-art {
+        width: 168px
+    }
+
+    .fortune-card.lp-fortune .fortune-divider {
+        width: 112px;
+        margin-bottom: 16px
+    }
+
+    .fortune-card.lp-fortune .fortune-message,
+    .fortune-card.lp-fortune .fortune-message.long {
+        font-size: 18px;
+        margin: 0 2px 18px
+    }
+
+    .fortune-card.lp-fortune .fortune-signature {
+        font-size: 14px
+    }
+}

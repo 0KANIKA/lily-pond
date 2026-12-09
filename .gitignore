@@ -1,0 +1,50 @@
+# Local backups and temporary files
+*.bak
+*.backup
+*.tmp
+backup/
+backups/
+scratch/
+tmp/
+
+# Temporary verification and simulation scripts
+verify*.js
+verify*.mjs
+sim_test*.js
+sim_test*.mjs
+
+# Debug logs
+*.log
+logs/
+firebase-debug.log*
+firestore-debug.log*
+npm-debug.log*
+
+# Administrator exports and private wish data
+*.csv
+waterlily-wishes*.json
+*wishes*.json
+*export*.json
+private-wishes*
+privateWishes*
+*private*.json
+
+# Environment secrets and service account credentials
+.env
+.env.*
+*.env
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+credentials*.json
+*.pem
+*.key
+
+# Development and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.firebase/
+

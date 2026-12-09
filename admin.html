@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WATERLILY Admin Sign-in</title>
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #f7f0df;
+      background: #09283e;
+    }
+    main {
+      width: min(420px, 100%);
+      padding: 32px;
+      border: 1px solid #9bb8aa66;
+      background: #102f43;
+      box-shadow: 0 20px 70px #0008;
+    }
+    h1 { margin: 0 0 24px; font-size: 28px; font-weight: 400; }
+    button {
+      min-height: 46px;
+      padding: 11px 16px;
+      border: 1px solid #c6d8cb99;
+      border-radius: 4px;
+      color: #fff5e4;
+      background: #315e58;
+      font: 16px Georgia, serif;
+      cursor: pointer;
+    }
+    button + button { margin-left: 8px; }
+    button:disabled { cursor: wait; opacity: .65; }
+    [hidden] { display: none !important; }
+    dl { margin: 24px 0; }
+    dt { margin-top: 16px; color: #b8d1c1; font-size: 13px; }
+    dd { margin: 5px 0 0; overflow-wrap: anywhere; line-height: 1.5; }
+    #statusMessage { min-height: 1.5em; margin: 18px 0 0; color: #e9c9a9; font-size: 14px; }
+    .dashboard { width: min(1100px, 100%); }
+    .dashboard main { width: 100%; }
+    .toolbar, .stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .stats { margin: 18px 0; color: #cfe1d2; }
+    .stats span { padding: 8px 12px; border: 1px solid #9bb8aa44; }
+    input, select { min-height: 42px; padding: 9px 11px; color: #fff5e4; background: #0b2639; border: 1px solid #9bb8aa66; border-radius: 4px; font: 15px Georgia, serif; }
+    input[type="search"] { flex: 1 1 240px; }
+    table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #9bb8aa44; text-align: left; vertical-align: top; }
+    th { color: #b8d1c1; font-weight: 400; }
+    td { overflow-wrap: anywhere; }
+    td a { color: #d7e8d8; }
+    .delete-button { min-height: 34px; padding: 6px 9px; background: transparent; font-size: 13px; }
+    .unauthorized { color: #e9c9a9; line-height: 1.6; }
+    @media (max-width: 700px) { body { display: block; } .dashboard { margin: 24px auto; } th:nth-child(4), td:nth-child(4) { display: none; } }
+  </style>
+</head>
+<body>
+  <main id="signedOutView">
+    <h1>WATERLILY Admin</h1>
+    <button id="signInButton" type="button">Sign in with Google</button>
+    <p id="statusMessage" role="status" aria-live="polite"></p>
+  </main>
+
+  <main id="unauthorizedView" class="unauthorized" hidden>
+    <h1>WATERLILY Admin</h1>
+    <p>This Google account is not authorized for the dashboard.</p>
+    <button id="unauthorizedSignOutButton" type="button">Sign out</button>
+    <p id="unauthorizedStatus" role="status" aria-live="polite"></p>
+  </main>
+
+  <main id="signedInView" class="dashboard" hidden>
+    <h1>WATERLILY Admin Dashboard</h1>
+    <dl>
+      <dt>Email</dt><dd id="emailValue"></dd>
+      <dt>Firebase UID</dt><dd id="uidValue"></dd>
+    </dl>
+    <div class="stats">
+      <span>Total: <b id="totalCount">0</b></span>
+      <span>Public: <b id="publicCount">0</b></span>
+      <span>Private: <b id="privateCount">0</b></span>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search names or messages…" aria-label="Search messages">
+      <select id="privacyFilter" aria-label="Filter by privacy">
+        <option value="all">All wishes</option>
+        <option value="public">Public only</option>
+        <option value="private">Private only</option>
+      </select>
+      <button id="exportJsonButton" type="button">Export JSON</button>
+      <button id="exportCsvButton" type="button">Export CSV</button>
+      <button id="copyUidButton" type="button">Copy UID</button>
+      <button id="signOutButton" type="button">Sign out</button>
+    </div>
+    <p id="dashboardStatus" role="status" aria-live="polite"></p>
+    <table>
+      <thead><tr><th>Date</th><th>Privacy</th><th>Sender</th><th>Message</th><th>Dedication</th><th></th></tr></thead>
+      <tbody id="wishesBody"></tbody>
+    </table>
+  </main>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
